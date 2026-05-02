@@ -323,7 +323,7 @@ class TestOfflineSelfTest(unittest.TestCase):
         for r in orchestrator.records:
             self.assertFalse(r.passed)
 
-    def test_dry_run_no_file_created(self):
+    def test_dry_run_does_not_call_model(self):
         model = FakeModelAdapter(responses=["回复"])
         strategy = FixedRoundsPassStrategy(pass_at_round=1)
 
@@ -338,19 +338,6 @@ class TestOfflineSelfTest(unittest.TestCase):
 
         self.assertEqual(result, OrchestratorResult.SUCCESS)
         self.assertEqual(model.call_count, 0)
-
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-            temp_path = f.name
-
-        try:
-            if os.path.exists(temp_path):
-                os.unlink(temp_path)
-
-            self.assertFalse(os.path.exists(temp_path))
-
-        finally:
-            if os.path.exists(temp_path):
-                os.unlink(temp_path)
 
 
 if __name__ == "__main__":

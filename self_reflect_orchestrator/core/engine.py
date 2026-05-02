@@ -99,9 +99,6 @@ class Orchestrator:
             if pass_result.passed:
                 return OrchestratorResult.SUCCESS
 
-            if self._strategy.should_stop(round_num, self._max_rounds):
-                return OrchestratorResult.SUCCESS
-
             if pass_result.reflection:
                 self._history_messages.append(
                     {"role": "assistant", "content": output_text}

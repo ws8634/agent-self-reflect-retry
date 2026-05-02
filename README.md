@@ -38,11 +38,7 @@ pip install -r requirements.txt
 
 ## 运行自测
 
-```bash
-python -m pytest tests/test_orchestrator.py -v
-```
-
-或者使用 unittest：
+使用 Python 标准库 unittest（无需额外安装依赖）：
 
 ```bash
 python -m unittest tests.test_orchestrator -v
